@@ -1,12 +1,14 @@
 {
-  "name": "to-do-app",
-  "version": "0.0.0",
+  "name": "taskflow-angular",
+  "version": "1.0.0",
+  "description": "A modern, responsive task management app built with Angular.",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "test:ci": "ng test --watch=false"
   },
   "private": true,
   "packageManager": "npm@11.6.2",

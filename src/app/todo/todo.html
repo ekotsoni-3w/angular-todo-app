@@ -1,0 +1,249 @@
+<main class="app-shell">
+  <header class="hero">
+    <nav class="topbar" aria-label="Application header">
+      <a class="brand" href="#main-content" aria-label="TaskFlow home">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span>TaskFlow</span>
+      </a>
+      <span class="technology-badge">Built with Angular</span>
+    </nav>
+
+    <div class="hero-copy">
+      <p class="eyebrow">A clearer way to move forward</p>
+      <h1>Plan your day.<br /><span>Make space for what matters.</span></h1>
+      <p class="hero-description">
+        Add priorities, set due dates and keep your progress safely stored in your browser.
+      </p>
+    </div>
+  </header>
+
+  <section id="main-content" class="workspace" aria-label="Task dashboard">
+    <div class="stats-grid" aria-label="Task statistics">
+      <article class="stat-card">
+        <span class="stat-label">Total tasks</span>
+        <strong>{{ totalCount() }}</strong>
+        <span class="stat-note">Everything on your list</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">In progress</span>
+        <strong>{{ activeCount() }}</strong>
+        <span class="stat-note">Ready for your attention</span>
+      </article>
+      <article class="stat-card accent-card">
+        <span class="stat-label">Completed</span>
+        <strong>{{ completionRate() }}%</strong>
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-label="Completion progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          [attr.aria-valuenow]="completionRate()"
+        >
+          <span [style.width.%]="completionRate()"></span>
+        </div>
+      </article>
+    </div>
+
+    <div class="dashboard-grid">
+      <aside class="composer-card">
+        <div class="section-heading">
+          <span class="heading-icon" aria-hidden="true">＋</span>
+          <div>
+            <p class="section-kicker">New task</p>
+            <h2>What needs to be done?</h2>
+          </div>
+        </div>
+
+        <form (ngSubmit)="addTask()" #taskForm="ngForm">
+          <label for="task-title">Task name</label>
+          <input
+            id="task-title"
+            name="taskTitle"
+            type="text"
+            [(ngModel)]="newTask"
+            maxlength="120"
+            placeholder="e.g. Prepare the presentation"
+            autocomplete="off"
+            required
+          />
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="task-priority">Priority</label>
+              <select id="task-priority" name="taskPriority" [(ngModel)]="newPriority">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="task-date">Due date</label>
+              <input id="task-date" name="taskDate" type="date" [(ngModel)]="newDueDate" />
+            </div>
+          </div>
+
+          <button
+            class="primary-button"
+            type="submit"
+            [disabled]="taskForm.invalid || !newTask.trim()"
+          >
+            Add task
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <div class="storage-note">
+          <span aria-hidden="true">◎</span>
+          <p><strong>Stored locally</strong>Your tasks remain after a refresh.</p>
+        </div>
+      </aside>
+
+      <section class="tasks-card" aria-labelledby="tasks-heading">
+        <div class="tasks-header">
+          <div>
+            <p class="section-kicker">Your workspace</p>
+            <h2 id="tasks-heading">Today’s tasks</h2>
+          </div>
+          @if (completedCount() > 0) {
+            <button class="text-button" type="button" (click)="clearCompleted()">
+              Clear completed
+            </button>
+          }
+        </div>
+
+        <div class="task-controls">
+          <div class="filter-group" aria-label="Filter tasks">
+            @for (filter of filters; track filter.value) {
+              <button
+                type="button"
+                [class.active]="selectedFilter() === filter.value"
+                [attr.aria-pressed]="selectedFilter() === filter.value"
+                (click)="setFilter(filter.value)"
+              >
+                {{ filter.label }}
+                @if (filter.value === 'active') {
+                  <span>{{ activeCount() }}</span>
+                } @else if (filter.value === 'completed') {
+                  <span>{{ completedCount() }}</span>
+                } @else {
+                  <span>{{ totalCount() }}</span>
+                }
+              </button>
+            }
+          </div>
+
+          <label class="search-field">
+            <span class="visually-hidden">Search tasks</span>
+            <span aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              [ngModel]="searchTerm()"
+              (ngModelChange)="setSearchTerm($event)"
+              placeholder="Search tasks"
+              aria-label="Search tasks"
+            />
+          </label>
+        </div>
+
+        <div class="task-list" aria-live="polite">
+          @for (task of filteredTasks(); track task.id) {
+            <article
+              class="task-item"
+              [class.completed]="task.completed"
+              [class.overdue]="isOverdue(task)"
+            >
+              <label class="check-control">
+                <input
+                  type="checkbox"
+                  [checked]="task.completed"
+                  (change)="toggleTask(task.id)"
+                  [attr.aria-label]="
+                    'Mark ' + task.title + ' as ' + (task.completed ? 'active' : 'completed')
+                  "
+                />
+                <span aria-hidden="true">✓</span>
+              </label>
+
+              <div class="task-content">
+                @if (editingTaskId === task.id) {
+                  <div class="edit-row">
+                    <input
+                      class="edit-input"
+                      type="text"
+                      [(ngModel)]="editingTitle"
+                      maxlength="120"
+                      (keyup.enter)="saveEditing(task.id)"
+                      (keyup.escape)="cancelEditing()"
+                      aria-label="Edit task name"
+                    />
+                    <button type="button" class="save-button" (click)="saveEditing(task.id)">
+                      Save
+                    </button>
+                    <button type="button" class="cancel-button" (click)="cancelEditing()">
+                      Cancel
+                    </button>
+                  </div>
+                } @else {
+                  <h3>{{ task.title }}</h3>
+                  <div class="task-meta">
+                    <span class="priority" [class]="'priority ' + task.priority">
+                      {{ task.priority }} priority
+                    </span>
+                    @if (task.dueDate) {
+                      <span class="due-date" [class.late]="isOverdue(task)">
+                        {{ isOverdue(task) ? 'Overdue' : 'Due' }}
+                        {{ task.dueDate + 'T00:00:00Z' | date: 'MMM d, y' : 'UTC' }}
+                      </span>
+                    }
+                  </div>
+                }
+              </div>
+
+              @if (editingTaskId !== task.id) {
+                <div class="task-actions">
+                  <button
+                    type="button"
+                    (click)="startEditing(task)"
+                    [attr.aria-label]="'Edit ' + task.title"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    class="delete-button"
+                    type="button"
+                    (click)="deleteTask(task.id)"
+                    [attr.aria-label]="'Delete ' + task.title"
+                  >
+                    Delete
+                  </button>
+                </div>
+              }
+            </article>
+          } @empty {
+            <div class="empty-state">
+              <span class="empty-icon" aria-hidden="true">✓</span>
+              @if (totalCount() === 0) {
+                <h3>Your list is ready</h3>
+                <p>Add your first task and start building momentum.</p>
+              } @else {
+                <h3>No matching tasks</h3>
+                <p>Try a different filter or search term.</p>
+              }
+            </div>
+          }
+        </div>
+
+        <footer class="tasks-footer">
+          <span>{{ activeCount() }} {{ activeCount() === 1 ? 'task' : 'tasks' }} remaining</span>
+          <span>{{ completedCount() }} completed</span>
+        </footer>
+      </section>
+    </div>
+  </section>
+
+  <footer class="page-footer">
+    <p>Designed and developed as an Angular portfolio project.</p>
+  </footer>
+</main>

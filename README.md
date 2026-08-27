@@ -1,59 +1,111 @@
-# ToDoApp
+# TaskFlow — Angular To-Do App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.5.
+A modern and responsive task management application built with Angular. TaskFlow
+helps users organise daily work, set priorities and due dates, track progress,
+and keep their tasks available between browser sessions.
 
-## Development server
+## Live demo
 
-To start a local development server, run:
+[Open TaskFlow](https://ekotsoni-3w.github.io/angular-todo-app/)
 
-```bash
-ng serve
+> The demo becomes available after GitHub Pages is enabled for this repository.
+
+## Features
+
+- Create tasks with a priority and an optional due date
+- Mark tasks as active or completed
+- Edit and delete individual tasks
+- Search tasks instantly by title
+- Filter by all, active, or completed tasks
+- View live task statistics and completion progress
+- Identify overdue tasks visually
+- Clear all completed tasks in one action
+- Persist tasks in browser `localStorage`
+- Use the application comfortably on desktop, tablet, and mobile
+- Navigate with accessible labels, focus states, and semantic controls
+
+## Built with
+
+- Angular 21 standalone components
+- TypeScript
+- Angular Signals and computed state
+- Template-driven forms
+- Modern Angular control flow (`@if`, `@for`)
+- CSS Grid, Flexbox, and responsive media queries
+- Browser Local Storage API
+- Vitest and Angular TestBed
+- GitHub Actions and GitHub Pages
+
+## Project structure
+
+```text
+src/app/
+├── models/
+│   └── todo-task.model.ts
+├── services/
+│   ├── task-storage.service.ts
+│   └── task-storage.service.spec.ts
+├── todo/
+│   ├── todo.ts
+│   ├── todo.html
+│   ├── todo.css
+│   └── todo.spec.ts
+├── app.ts
+├── app.html
+└── app.spec.ts
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Getting started
 
-## Code scaffolding
+### Prerequisites
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Node.js 22 or later
+- npm 11 or later
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Installation
 
 ```bash
-ng generate --help
+git clone https://github.com/ekotsoni-3w/angular-todo-app.git
+cd angular-todo-app
+npm install
+npm start
 ```
 
-## Building
+Open `http://localhost:4200/` in your browser. The development server reloads
+automatically when source files change.
 
-To build the project run:
+## Available scripts
 
 ```bash
-ng build
+npm start       # Start the local development server
+npm test        # Run the unit tests in watch mode
+npm run test:ci # Run the unit tests once
+npm run build   # Create an optimised production build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Testing
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+The test suite covers application creation, task creation and validation, task
+completion and deletion, as well as local-storage persistence and invalid-data
+handling.
 
 ```bash
-ng test
+npm run test:ci
 ```
 
-## Running end-to-end tests
+## Deployment
 
-For end-to-end (e2e) testing, run:
+Every push to `main` runs the automated GitHub Actions workflow. The workflow
+installs dependencies, runs the tests, builds the production application, and
+deploys the result to GitHub Pages.
 
-```bash
-ng e2e
-```
+## What I practised
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+This project demonstrates component-based UI development, reactive state with
+signals, typed data modelling, separation of storage concerns, form handling,
+browser persistence, responsive design, accessibility, unit testing, and CI/CD.
 
-## Additional Resources
+## Author
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Developed by [ekotsoni-3w](https://github.com/ekotsoni-3w) as part of a web
+development portfolio.
