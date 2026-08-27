@@ -5,21 +5,21 @@
         <span class="brand-mark" aria-hidden="true">✓</span>
         <span>TaskFlow</span>
       </a>
-      <span class="technology-badge">Built with Angular</span>
+      <span class="technology-badge">Angular portfolio project</span>
     </nav>
 
     <div class="hero-copy">
       <p class="eyebrow">A clearer way to move forward</p>
       <h1>Plan your day.<br /><span>Make space for what matters.</span></h1>
       <p class="hero-description">
-        Add priorities, set due dates and keep your progress safely stored in your browser.
+        Add priorities, set due dates and keep your progress.
       </p>
     </div>
   </header>
 
   <section id="main-content" class="workspace" aria-label="Task dashboard">
     <div class="stats-grid" aria-label="Task statistics">
-      <article class="stat-card">
+      <article class="stat-card total-stat-card">
         <span class="stat-label">Total tasks</span>
         <strong>{{ totalCount() }}</strong>
         <span class="stat-note">Everything on your list</span>
@@ -80,7 +80,18 @@
 
             <div class="field-group">
               <label for="task-date">Due date</label>
-              <input id="task-date" name="taskDate" type="date" [(ngModel)]="newDueDate" />
+              <input
+                id="task-date"
+                name="taskDate"
+                type="text"
+                inputmode="numeric"
+                placeholder="dd/mm/yyyy"
+                aria-describedby="task-date-format"
+                maxlength="10"
+                pattern="(?:0[1-9]|[12][0-9]|3[01])/(?:0[1-9]|1[0-2])/[0-9]{4}"
+                [(ngModel)]="newDueDate"
+              />
+              <span id="task-date-format" class="field-hint">e.g. 27/08/2026</span>
             </div>
           </div>
 
@@ -244,6 +255,6 @@
   </section>
 
   <footer class="page-footer">
-    <p>Designed and developed as an Angular portfolio project.</p>
+    <p>Designed and developed as an Angular portfolio project by Eleftheria Kotsoni.</p>
   </footer>
 </main>

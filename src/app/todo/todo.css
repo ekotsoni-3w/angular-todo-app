@@ -1,15 +1,19 @@
 :host {
-  --ink: #18202f;
-  --muted: #667085;
-  --line: #e6e8ec;
+  --ink: #172033;
+  --muted: #657085;
+  --line: #dce3eb;
   --surface: #ffffff;
-  --canvas: #f5f6f8;
-  --primary: #5d5fef;
-  --primary-dark: #4749d8;
-  --primary-soft: #ededff;
-  --success: #169b72;
-  --danger: #d94b64;
-  --shadow: 0 20px 55px rgba(34, 40, 64, 0.1);
+  --canvas: #f3f6f9;
+  --primary: #1f5fae;
+  --primary-dark: #174a89;
+  --primary-soft: #e9f1fb;
+  --success: #18735a;
+  --danger: #bd334d;
+  --navy: #10243e;
+  --yellow: #f2b84b;
+  --yellow-soft: #fff6df;
+  --yellow-ink: #77530c;
+  --shadow: 0 10px 28px rgba(22, 42, 69, 0.08);
   display: block;
   min-height: 100vh;
   color: var(--ink);
@@ -18,9 +22,7 @@
 .app-shell {
   min-height: 100vh;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 88% 7%, rgba(123, 126, 255, 0.22), transparent 24rem),
-    linear-gradient(180deg, #eef0ff 0 29rem, var(--canvas) 29rem 100%);
+  background: linear-gradient(180deg, var(--navy) 0 29rem, var(--canvas) 29rem 100%);
 }
 
 .hero {
@@ -41,10 +43,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
-  color: var(--ink);
+  color: #ffffff;
   font-size: 1.15rem;
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
   text-decoration: none;
 }
 
@@ -53,23 +55,22 @@
   width: 2.35rem;
   height: 2.35rem;
   place-items: center;
-  color: #ffffff;
-  background: var(--primary);
-  border-radius: 0.85rem;
-  box-shadow: 0 8px 22px rgba(93, 95, 239, 0.3);
+  color: var(--navy);
+  background: var(--yellow);
+  border-radius: 0.45rem;
+  box-shadow: none;
 }
 
 .technology-badge {
   padding: 0.55rem 0.85rem;
-  color: #4b4da8;
+  color: #d8e7f7;
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  background: rgba(255, 255, 255, 0.65);
-  border: 1px solid rgba(93, 95, 239, 0.18);
-  border-radius: 999px;
-  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0.4rem;
 }
 
 .hero-copy {
@@ -87,24 +88,21 @@
   text-transform: uppercase;
 }
 
+.hero .eyebrow {
+  color: var(--yellow);
+}
+
 .hero h1 {
   margin: 0;
   font-size: clamp(2.7rem, 6vw, 5.35rem);
-  line-height: 0.98;
-  letter-spacing: -0.065em;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: #ffffff;
 }
 
 .hero h1 span {
-  color: #5b6170;
-  font-weight: 500;
-}
-
-.hero-description {
-  max-width: 570px;
-  margin: 1.6rem 0 0;
-  color: #5d6474;
-  font-size: 1.05rem;
-  line-height: 1.7;
+  color: #aebfd2;
+  font-weight: 450;
 }
 
 .workspace {
@@ -126,11 +124,10 @@
   display: grid;
   min-height: 9.5rem;
   padding: 1.35rem 1.45rem;
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 1.25rem;
-  box-shadow: 0 12px 35px rgba(40, 46, 75, 0.07);
-  backdrop-filter: blur(16px);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  box-shadow: var(--shadow);
 }
 
 .stat-label {
@@ -143,7 +140,7 @@
   align-self: end;
   font-size: 2.5rem;
   line-height: 1;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.02em;
 }
 
 .stat-note {
@@ -152,9 +149,23 @@
   font-size: 0.76rem;
 }
 
+.total-stat-card {
+  color: var(--navy);
+  background: var(--yellow);
+  border-color: #e2a832;
+}
+
+.total-stat-card .stat-label {
+  color: #59400e;
+}
+
+.total-stat-card .stat-note {
+  color: #6b4c0d;
+}
+
 .accent-card {
   color: #ffffff;
-  background: linear-gradient(135deg, var(--primary), #7779f7);
+  background: var(--primary);
   border-color: transparent;
 }
 
@@ -189,7 +200,7 @@
 .tasks-card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 1.35rem;
+  border-radius: 0.7rem;
   box-shadow: var(--shadow);
 }
 
@@ -210,17 +221,18 @@
   width: 2.7rem;
   height: 2.7rem;
   place-items: center;
-  color: var(--primary);
+  color: var(--yellow-ink);
   font-size: 1.5rem;
-  background: var(--primary-soft);
-  border-radius: 0.9rem;
+  background: var(--yellow-soft);
+  border: 1px solid #f4dda7;
+  border-radius: 0.45rem;
 }
 
 .section-heading h2,
 .tasks-header h2 {
   margin: 0;
   font-size: 1.2rem;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
 }
 
 .section-heading .section-kicker,
@@ -238,13 +250,20 @@ form > label,
   font-weight: 700;
 }
 
+.field-hint {
+  display: block;
+  margin-top: 0.35rem;
+  color: #7b8595;
+  font-size: 0.65rem;
+}
+
 input,
 select {
   width: 100%;
   color: var(--ink);
   background: #fafbfc;
   border: 1px solid #dfe2e8;
-  border-radius: 0.75rem;
+  border-radius: 0.4rem;
   outline: none;
   transition:
     border-color 160ms ease,
@@ -265,7 +284,7 @@ input:focus,
 select:focus {
   background: #ffffff;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(93, 95, 239, 0.13);
+  box-shadow: 0 0 0 3px rgba(31, 95, 174, 0.14);
 }
 
 .field-row {
@@ -280,15 +299,16 @@ select:focus {
   width: 100%;
   min-height: 3rem;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 0.75rem;
   margin-top: 1rem;
   padding: 0 1rem;
   color: #ffffff;
   font-weight: 750;
   background: var(--primary);
   border: 0;
-  border-radius: 0.8rem;
-  box-shadow: 0 10px 24px rgba(93, 95, 239, 0.25);
+  border-radius: 0.4rem;
+  box-shadow: 0 6px 14px rgba(31, 95, 174, 0.2);
   transition:
     transform 160ms ease,
     background 160ms ease,
@@ -385,7 +405,7 @@ select:focus {
   font-weight: 700;
   background: transparent;
   border: 0;
-  border-radius: 0.6rem;
+  border-radius: 0.35rem;
 }
 
 .filter-group button span {
@@ -485,7 +505,7 @@ select:focus {
 }
 
 .check-control input:focus-visible + span {
-  box-shadow: 0 0 0 3px rgba(93, 95, 239, 0.2);
+  box-shadow: 0 0 0 3px rgba(31, 95, 174, 0.2);
 }
 
 .task-content {
@@ -497,7 +517,7 @@ select:focus {
   margin: 0 0 0.45rem;
   font-size: 0.9rem;
   font-weight: 700;
-  letter-spacing: -0.012em;
+  letter-spacing: 0;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -691,7 +711,7 @@ select:focus {
 
 @media (max-width: 680px) {
   .app-shell {
-    background: linear-gradient(180deg, #eef0ff 0 25rem, var(--canvas) 25rem 100%);
+    background: linear-gradient(180deg, var(--navy) 0 25rem, var(--canvas) 25rem 100%);
   }
 
   .hero {

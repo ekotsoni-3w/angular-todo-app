@@ -56,8 +56,9 @@ export class TodoComponent {
 
   addTask(): void {
     const trimmedTask = this.newTask.trim();
+    const normalizedDueDate = this.normalizeDueDate(this.newDueDate);
 
-    if (!trimmedTask) {
+    if (!trimmedTask || (this.newDueDate && !normalizedDueDate)) {
       return;
     }
 
@@ -66,7 +67,7 @@ export class TodoComponent {
       title: trimmedTask,
       completed: false,
       priority: this.newPriority,
-      dueDate: this.newDueDate || null,
+      dueDate: normalizedDueDate,
       createdAt: new Date().toISOString(),
     };
 
@@ -150,5 +151,36 @@ export class TodoComponent {
     }
 
     return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  }
+
+  private normalizeDueDate(value: string): string | null {
+    const trimmedValue = value.trim();
+
+    if (!trimmedValue) {
+      return null;
+    }
+
+    if (/^\d{4}-\d{2}-\d{2}$/.test(trimmedValue)) {
+      return trimmedValue;
+    }
+
+    const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(trimmedValue);
+
+    if (!match) {
+      return null;
+    }
+
+    const [, day, month, year] = match;
+    const candidate = new Date(`${year}-${month}-${day}T00:00:00Z`);
+
+    if (
+      candidate.getUTCFullYear() !== Number(year) ||
+      candidate.getUTCMonth() + 1 !== Number(month) ||
+      candidate.getUTCDate() !== Number(day)
+    ) {
+      return null;
+    }
+
+    return `${year}-${month}-${day}`;
   }
 }
